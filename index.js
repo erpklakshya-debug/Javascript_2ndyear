@@ -1,16 +1,38 @@
-// var a = 40;
-// var b = 20;
-// var c = 30;
-// console.log(a+b+c);
+const express = require('express');
+const fs = require('fs');
 
-// var x = 20;
-// const arr =[1,2,3,4,5];
-// for(var i =0; i<5; i++){
-    // console.log(arr[i]);
-    
+const app = express();
 
-const app=require("./app.js");
-console.log(app.xx);
-console.log(app.yy);
+app.get('/', (req, res) => {
+    fs.readFile('home.html', (err, data) => {
+        if (err) {
+            res.end("Error loading Home Page");
+        } else {
+            res.end(data);
+        }
+    });
+});
 
-console
+app.get('/about', (req, res) => {
+    fs.readFile('about.html', (err, data) => {
+        if (err) {
+            res.end("Error loading About Page");
+        } else {
+            res.end(data);
+        }
+    });
+});
+
+app.get('/contact', (req, res) => {
+    fs.readFile('contact.html', (err, data) => {
+        if (err) {
+            res.end("Error loading Contact Page");
+        } else {
+            res.end(data);
+        }
+    });
+});
+
+app.listen(3000, () => {
+    console.log("Server running on port 3000");
+});
